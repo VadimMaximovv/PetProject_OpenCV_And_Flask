@@ -95,7 +95,7 @@ body {
     font-weight: 400;
     color: var(--text);
 }
-
+.flash-success { color: #ffffff; }
 .flash-error { color: var(--error); }
 
 /* ---------- Форма с кнопками ---------- */

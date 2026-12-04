@@ -7,13 +7,10 @@
     <img src="{{ url_for('loadImage') }}" alt="Загруженное изображение">
 </div>
 
-{# Flash: результат распознавания или сообщение об ошибке #}
 <div class="flash-box">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-        <p class="flash flash-{{ category }}">{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    {% for cat, msg in get_flashed_messages(True) %}
+    <p class="flash flash-{{ cat }}">{{ msg }}</p>
+    {% endfor %}
 </div>
 
 <div class="profile-load">

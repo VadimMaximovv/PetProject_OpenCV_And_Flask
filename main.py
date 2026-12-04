@@ -1,7 +1,6 @@
-from flask import Flask, render_template, url_for, request, make_response, redirect
+from flask import Flask, render_template, url_for, request, make_response, redirect, flash
 from werkzeug.utils import secure_filename
 import os
-from pathlib import Path
 import uuid
 from flask import Flask
 from flask_caching import Cache
@@ -9,10 +8,13 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 
+SECRET_KEY = 'sdjfnsdi9723y54in2v12'
+
 app = Flask(__name__)
-app.config["CACHE_TYPE"] = "FileSystemCache"  # или "SimpleCache", "RedisCache"
+app.config["CACHE_TYPE"] = "FileSystemCache"
 app.config["CACHE_DIR"] = "/tmp/img-cache"
 app.config["CACHE_DEFAULT_TIMEOUT"] = 60*60*24
+app.secret_key = SECRET_KEY
 
 cache = Cache(app)
 
@@ -48,10 +50,12 @@ def loadImage():
 
             if model != None:
                 prediction = model.predict(prepare_loaded_image(filepath), verbose=0)
+                
                 CLASS_NAMES = ['круг', 'квадрат', 'треугольник']
 
-                print(prediction)
-                print('Распознано:', CLASS_NAMES[np.argmax(prediction)])
+                answer = np.argmax(prediction)
+                #flash(f"С вероятностью {prediction[0, answer] * 100:.2f} % это {CLASS_NAMES[answer]}", category="success")
+                flash(f"С вероятностью {prediction[0, answer] * 100:.2f} % это {CLASS_NAMES[answer]}", category="error")
 
             filepath = ""
         except FileNotFoundError as e:
