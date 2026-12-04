@@ -5,6 +5,9 @@ from pathlib import Path
 import uuid
 from flask import Flask
 from flask_caching import Cache
+import tensorflow as tf
+import numpy as np
+from PIL import Image
 
 app = Flask(__name__)
 app.config["CACHE_TYPE"] = "FileSystemCache"  # или "SimpleCache", "RedisCache"
@@ -21,6 +24,7 @@ menu = [{"name": "Распознавание на картинке", "url": "det
         {"name": "Распознавание на камере", "url": "detection-on-camera"}]
 
 filepath = ""
+model = tf.keras.models.load_model('nn_models/model_geometry_figures.keras')
 
 @app.route("/")
 def index():
@@ -41,13 +45,21 @@ def loadImage():
         try:
             with app.open_resource(filepath, "rb") as f:
                 img = f.read()
+
+            if model != None:
+                prediction = model.predict(prepare_loaded_image(filepath), verbose=0)
+                CLASS_NAMES = ['круг', 'квадрат', 'треугольник']
+
+                print(prediction)
+                print('Распознано:', CLASS_NAMES[np.argmax(prediction)])
+
             filepath = ""
         except FileNotFoundError as e:
             print("Не найдена загруженная картинка: " + str(e))
 
     if not img:
         return ""
-     
+    
     h = make_response(img)
     h.headers['Content-Type'] = 'image/png'
     return h
@@ -69,6 +81,16 @@ def upload():
         cache.set(f"filepath:{file.filename}", filepath, timeout=600)
         print({"cached_path": filepath})
     return redirect(url_for('index'))
+
+def prepare_loaded_image(image):
+    img_height = 20
+    img_width = 20
+
+    img = Image.open(filepath).convert("L").resize((img_height, img_width))
+    img_array = np.array(img, dtype=np.float32) / 255.0
+    input_tensor = np.expand_dims(img_array, axis=(0, -1))
+
+    return input_tensor 
 
 if __name__ == "__main__":
     app.run(debug=True)
