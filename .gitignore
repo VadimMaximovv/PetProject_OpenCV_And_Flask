@@ -222,4 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-content
+hw_light
+hw_light.zip
+nn_models
+models_architectures
