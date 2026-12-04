@@ -2,12 +2,34 @@
 
 {% block content %}
 {{ super() }}
-<p>Содержимое страницы "О сайте"</p>
-<div class="profile-ava"><img src="{{ url_for('loadImage') }}"></div>
+
+<div class="profile-ava">
+    <img src="{{ url_for('loadImage') }}" alt="Загруженное изображение">
+</div>
+
+{# Flash: результат распознавания или сообщение об ошибке #}
+<div class="flash-box">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <p class="flash flash-{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+</div>
+
 <div class="profile-load">
     <form action="{{url_for('upload')}}" method="POST" enctype="multipart/form-data">
-        <input type="file" name="file">
-        <input type="submit" value="Загрузить">
-    </form> 
+        <label for="file" class="btn btn-browse" id="file-label">Обзор...</label>
+        <input type="file" name="file" id="file" class="file-input" accept="image/*">
+        <input type="submit" value="Загрузить" class="btn btn-submit">
+    </form>
 </div>
+
+<script>
+    // после выбора файла показываем его имя на кнопке "Обзор..."
+    const input = document.getElementById('file');
+    const label = document.getElementById('file-label');
+    input.addEventListener('change', function () {
+        label.textContent = this.files.length ? this.files[0].name : 'Обзор...';
+    });
+</script>
 {% endblock %}

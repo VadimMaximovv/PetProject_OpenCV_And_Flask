@@ -1,126 +1,169 @@
-html, body {
-    font-family: 'Arial';
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    background-color: #191919;
+:root {
+    --bg: #191919;
+    --card: #4a4a4a;
+    --accent: #cd6204;
+    --accent-hover: #e0700f;
+    --text: #ffffff;
+    --error: #ff8a80;
+    --image-bg: #fcfcfc;
+    --font: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
-a {
-    color: #0059b2;
-    text-decoration: none;
-}
-a:hover {
-    color: #CC0000;
-    text-decoration: underline;
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 32px;
+    letter-spacing: 0.02em;
 }
 
-.clear {clear: both;}
+.clear { clear: both; }
 
-ul.mainmenu {
-    list-style: none;
-    background: #cd6103;
-    height: 60px;
-    margin: 0;
-    padding: 0;
-    color: #fdc073;
-    font-size: 20px;
-    overflow: hidden;
-}
-ul.mainmenu li {
-    float: left;
-    margin: 18px 40px 0 50px;
-}
-ul.mainmenu li.last {float: right;}
-
-ul.mainmenu li a {
-    color: #ffffff;
-    text-decoration: none;
-}
-ul.mainmenu li a:hover {
-    color: #ffffff;
-}
-
-div.content {
-    margin: 10px;
-}
-
-.form-contact label {
-    display: inline-block;
-    min-width: 80px;
-}
-.form-contact p {margin: 10px 0 10px 0;}
-.form-contact input[type=submit], textarea{
-    font-size: 16px;
-}
-
-.form-contact .invalid {
-    background: #ff9898;
-}
-.form-contact .invalid-feedback {
-    color: #CC0000;
-}
-
-.flash {padding: 10px;}
-.flash.success {
-    border: 1px solid #21DB56 ;
-    background: #AEFFC5;
-}
-.flash.error {
-    border: 1px solid #FF4343;
-    background: #FF9C9C;
-}
-
-ul.list-posts {
+/* ---------- Шапка с меню ---------- */
+.mainmenu {
     list-style: none;
     margin: 0;
-    padding: 0;
-    max-width: 600px;
-}
-ul.list-posts li {
-    margin: 20px 0 0 0;
-    border: 1px solid #eee;
-}
-ul.list-posts .title {
-    margin: 0;
-    padding:  5px;
-    background: #eee;
-}
-ul.list-posts .annonce {
-    margin: 0;
-    padding: 10px 5px 10px 5px;
+    height: 122px;
+    padding: 0 53px;
+    display: flex;
+    align-items: center;
+    gap: 79px;
+    background: var(--accent);
 }
 
+.mainmenu a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: opacity .2s;
+}
+
+.mainmenu a:hover { opacity: 0.75; }
+
+/* ---------- Серая карточка ---------- */
+.content {
+    width: 78.5%;
+    max-width: 1507px;
+    margin: 89px auto 61px;
+    padding: 35px 0 42px;
+    background: var(--card);
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Белый блок с картинкой 922x485 */
 .profile-ava {
-    width: 130px;
-    text-align: center;
-    overflow: hidden; 
-    background: #eee;
-    padding: 10px;
-}
- 
-.profile-ava img {max-width: 150px; height: auto;}
- 
-.profile-load {
-    margin-top: 10px;
+    width: 922px;
+    max-width: 82%;
+    aspect-ratio: 922 / 485;
+    background: var(--image-bg);
+    border-radius: 12px;
     overflow: hidden;
-    max-width: 150px;
 }
-.profile-load input[type=submit], input[type=file] {
+
+.profile-ava img {
+    display: block;
     width: 100%;
-    font-size: 18px;
+    height: 100%;
+    object-fit: contain;
 }
-.profile-load p {
-    padding: 0;
-    margin: 5px 0 0 0;
+
+/* ---------- Flash-сообщение ---------- */
+.flash-box {
+    width: 100%;
+    min-height: 174px;            /* расстояние между картинкой и кнопками как в макете */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    text-align: center;
 }
- 
-.profile-panel {padding: 0 0 0 10px;}
-ul.profile-info {
-    list-style: none;
-    margin: 10px 0 0 0;
-    padding: 0;
-    color: #7E652F;
+
+.flash {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--text);
 }
-ul.profile-info li {margin-top: 10px;}
+
+.flash-error { color: var(--error); }
+
+/* ---------- Форма с кнопками ---------- */
+.profile-load { width: 100%; }
+
+.profile-load form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 247px;
+}
+
+/* настоящий input скрыт визуально, но остаётся в форме и доступен с клавиатуры */
+.file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 252px;
+    height: 72px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 25px;
+    background: var(--accent);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.35);
+    transition: background .2s, transform .1s;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.btn:hover  { background: var(--accent-hover); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35); }
+
+.file-input:focus-visible ~ .btn-browse,
+.btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1300px) {
+    body, .mainmenu a, .flash, .btn { font-size: 24px; }
+    .mainmenu { gap: 40px; padding: 0 32px; height: 96px; }
+    .content { border-radius: 36px; margin-top: 56px; }
+    .profile-load form { gap: 80px; }
+    .btn { width: 210px; height: 60px; }
+    .flash-box { min-height: 130px; }
+}
+
+@media (max-width: 700px) {
+    body, .mainmenu a, .flash, .btn { font-size: 18px; }
+    .mainmenu { flex-direction: column; height: auto; padding: 16px; gap: 12px; }
+    .content { width: 92%; margin: 24px auto; border-radius: 24px; padding: 20px 0 28px; }
+    .profile-ava { max-width: 90%; }
+    .flash-box { min-height: 90px; }
+    .profile-load form { flex-direction: column; gap: 16px; }
+    .btn { width: 220px; height: 52px; border-radius: 18px; }
+}
