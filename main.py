@@ -26,7 +26,7 @@ menu = [{"name": "Распознавание на картинке", "url": "det
         {"name": "Распознавание на камере", "url": "detection-on-camera"}]
 
 filepath = ""
-model = tf.keras.models.load_model('nn_models/model_geometry_figures.keras')
+model = None
 
 @app.route("/")
 def index():
@@ -48,15 +48,6 @@ def loadImage():
             with app.open_resource(filepath, "rb") as f:
                 img = f.read()
 
-            if model != None:
-                prediction = model.predict(prepare_loaded_image(filepath), verbose=0)
-                
-                CLASS_NAMES = ['круг', 'квадрат', 'треугольник']
-
-                answer = np.argmax(prediction)
-                #flash(f"С вероятностью {prediction[0, answer] * 100:.2f} % это {CLASS_NAMES[answer]}", category="success")
-                flash(f"С вероятностью {prediction[0, answer] * 100:.2f} % это {CLASS_NAMES[answer]}", category="error")
-
             filepath = ""
         except FileNotFoundError as e:
             print("Не найдена загруженная картинка: " + str(e))
@@ -71,6 +62,7 @@ def loadImage():
 @app.route('/upload', methods=["POST", "GET"])
 def upload():
     global filepath
+    global model
     if request.method == 'POST':
         file = request.files['file']
         if not file:
@@ -83,6 +75,21 @@ def upload():
 
         # В кэш пишем только путь к файлу
         cache.set(f"filepath:{file.filename}", filepath, timeout=600)
+
+        if model == None:
+            try:
+                model = tf.keras.models.load_model('nn_models/model_geometry_figures.keras')
+            except:
+                flash("Модель не найдена", "error")
+                return redirect(url_for('index'))
+
+        prediction = model.predict(prepare_loaded_image(filepath), verbose=0)
+                            
+        CLASS_NAMES = ['круг', 'квадрат', 'треугольник']
+            
+        answer = np.argmax(prediction)
+        flash(f"С вероятностью {prediction[0, answer] * 100:.2f} % это {CLASS_NAMES[answer]}", category="success")
+        
         print({"cached_path": filepath})
     return redirect(url_for('index'))
 
